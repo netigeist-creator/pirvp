@@ -3,7 +3,8 @@
 namespace app\models;
 
 use Yii;
-
+use yii\base\BaseObject;
+use yii\web\IdentityInterface;
 /**
  * This is the model class for table "User".
  *

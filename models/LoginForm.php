@@ -12,7 +12,8 @@ use yii\base\Security;
  * LoginForm is the model behind the login form.
  *
  * @property-read User|null $user
- *
+ */
+
 class LoginForm extends Model
 {
     public string $username = '';
@@ -37,6 +38,17 @@ class LoginForm extends Model
             ['rememberMe', 'boolean'],
             // password is validated by validatePassword()
             ['password', 'validatePassword'],
+        ];
+    }
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'FIO' => 'ФИО',
+            'email' => 'Электронная почта',
+            'username' => 'Логин',
+            'phone' => 'Номер телефона',
+            'password' => 'Пароль',
         ];
     }
 

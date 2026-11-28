@@ -10,24 +10,21 @@ use yii\helpers\Html;
 
 $items = [
     [
-        'label' => 'Home',
+        'label' => 'Главная',
         'url' => ['/site/index'],
     ],
     [
-        'label' => 'About',
-        'url' => ['/site/about'],
-    ],
-    [
-        'label' => 'Contact',
-        'url' => ['/site/contact'],
-    ],
-    [
-        'label' => 'Login',
+        'label' => 'Логин',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
     ],
+        [
+        'label' => 'Регистрация',
+        'url' => ['/user/create'],
+        'visible' => Yii::$app->user->isGuest,
+    ],
     [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username ?? '') . ')',
+        'label' => 'Выход (' . Html::encode(Yii::$app->user->identity?->username ?? '') . ')',
         'url' => ['/site/logout'],
         'linkOptions' => [
             'data-method' => 'post',
