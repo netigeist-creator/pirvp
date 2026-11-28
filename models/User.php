@@ -36,10 +36,10 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
             [['FIO', 'email', 'username', 'phone', 'password'], 'required'],
             [['FIO', 'email', 'username', 'password'], 'string', 'max' => 255],
             [['phone'], 'string', 'max' => 25],
-            [['username'], 'unique'],
+            ['username', 'unique'],
             ['email', 'email'],
             ['password', 'string', 'min' => 6],
-            ['username', 'match', 'pattern' => '/^[А-яЁё/s]*$/u']
+            ['FIO', 'match', 'pattern' => '/^[А-яЁё\s]*$/u']
 
         ];
     }
@@ -112,8 +112,8 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return $this->password === md5($password);
     }
 
-    public function beforeSafe($insert){
-        $this->password === md5($password);
-        return parent::beforeSafe($insert);
+    public function beforeSave($insert){
+        $this->password = md5($this->password);
+        return parent::beforeSave($insert);
     }
 }
