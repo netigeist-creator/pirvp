@@ -36,6 +36,10 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
             [['FIO', 'email', 'username', 'password'], 'string', 'max' => 255],
             [['phone'], 'string', 'max' => 25],
             [['username'], 'unique'],
+            ['email', 'email'],
+            ['password', 'string', 'min' => 6],
+            ['username', 'match', 'pattern' => '/^[А-яЁё/s]*$/u']
+
         ];
     }
 
@@ -56,7 +60,8 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 
     public static function findIdentity($id): static|null
     {
-        return isset(self::$_users[$id]) ? new static(self::$_users[$id]) : null;
+        return static::findOne($id);
+
     }
 
     /**
@@ -64,12 +69,6 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null): static|null
     {
-        foreach (self::$_users as $user) {
-            if ($user['accessToken'] === $token) {
-                return new static($user);
-            }
-        }
-
         return null;
     }
 
@@ -81,13 +80,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public static function findByUsername(string $username): static|null
     {
-        foreach (self::$_users as $user) {
-            if (strcasecmp($user['username'], $username) === 0) {
-                return new static($user);
-            }
-        }
-
-        return null;
+        return static::findOne(['username' => $username]);
     }
 
     /**
@@ -103,7 +96,7 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public function getAuthKey(): string|null
     {
-        return $this->authKey;
+        return null;
     }
 
     /**
@@ -111,6 +104,15 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
      */
     public function validateAuthKey($authKey): bool
     {
-        return $this->authKey === $authKey;
+        return null;
+    }
+
+    public function validatePassword($password){
+        return $this->password === md5($password);
+    }
+
+    public function beforeSafe($insert){
+        $this->password === md5($password);
+        return parent::beforeSafe($insert);
     }
 }
